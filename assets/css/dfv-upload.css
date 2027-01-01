@@ -1,0 +1,12 @@
+/* Form Vault: the field for a file in a Divi contact form. Colours and size come from the fields of the form (class "input"). */
+.fv-file { position: relative; }
+.et_pb_contact p .fv-file-text, .et_pb_contact p .fv-file-pick { position: absolute !important; left: 50%; bottom: 0; width: 1px !important; height: 1px !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; opacity: 0; overflow: hidden; pointer-events: none; }
+.et_pb_contact p .fv-file-box { display: block; box-sizing: border-box; width: 100%; padding: 14px 48px 14px 16px; background-color: #eee; color: #666; font-size: 14px; line-height: 1.5; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.fv-file-title, .fv-file-say { display: block; }
+.fv-file-title { font-weight: 600; }
+.fv-file-title:empty { display: none; }
+.et_pb_contact p .fv-file-pick:focus-visible ~ .fv-file-box { outline: 2px solid currentColor; outline-offset: 2px; }
+.et_pb_contact p .fv-file-text.et_contact_error ~ .fv-file-box, .et_pb_contact p .fv-wrong ~ .fv-file-box { box-shadow: inset 0 0 0 1px #c00; }
+.et_pb_contact p .fv-wrong ~ .fv-file-box .fv-file-say { color: #c00; }
+.et_pb_contact p .fv-file-x { position: absolute; right: 2px; bottom: 2px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; font-size: 24px; line-height: 44px; cursor: pointer; }
+.et_pb_contact p .fv-file-x[hidden] { display: none; }

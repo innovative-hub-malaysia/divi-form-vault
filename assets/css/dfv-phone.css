@@ -1,0 +1,26 @@
+/* Form Vault: the field for a phone number in a Divi contact form. The field of Divi draws the box. The button lies on its left side and takes the font, size and colour of the form (class "input"). */
+p.fv-phone { display: grid; grid-template-columns: minmax(0, 1fr); }
+p.fv-phone[style*="block"] { display: grid !important; } /* Divi shows a field again after its rules. */
+.fv-phone .et_pb_contact_form_label { grid-row: 1; }
+.fv-phone .input { grid-area: 2 / 1; }
+.fv-phone-code { font-size: 14px; color: #666; } /* The look of Divi for a field without a style. Only one class: then every style of the form is stronger. */
+.et_pb_contact .fv-phone .fv-phone-code { position: relative; z-index: 1; justify-self: start; align-self: stretch; display: flex; align-items: center; gap: 8px; box-sizing: border-box; width: calc(66px + 2.4em); margin: 0; padding: 0 10px 0 12px; border: 0 solid rgba(128, 128, 128, .4) !important; border-right-width: 1px !important; border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; background: rgba(128, 128, 128, .06) !important; box-shadow: none !important; line-height: 1.2; white-space: nowrap; cursor: pointer; }
+.et_pb_contact .fv-phone .fv-phone-code[hidden] { display: none; }
+.et_pb_contact .fv-phone .fv-phone-code:not([hidden]) ~ input[type=text] { padding-left: calc(78px + 2.4em) !important; }
+.et_pb_contact .fv-phone .fv-phone-code:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.fv-phone-code::after { content: ""; flex: none; width: 5px; height: 5px; margin: -3px 2px 0 auto; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.fv-flag { flex: none; width: 20px; height: 15px; border-radius: 1px; background: url(../img/dfv-flags.webp) 0 0 / 320px 240px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .12); }
+
+/* The list is at the end of the page, so no box cuts it off. The script gives it its place, font and colours. */
+.fv-phone-pop { position: fixed; z-index: 2147483000; display: flex; flex-direction: column; box-sizing: border-box; width: 320px; max-width: calc(100vw - 16px); padding: 8px; border: 1px solid rgba(128, 128, 128, .5); border-radius: 3px; box-shadow: 0 16px 36px -14px rgba(0, 0, 0, .45); font-size: 16px; line-height: 1.4; text-align: left; }
+.fv-phone-pop[hidden] { display: none; }
+.fv-phone-pop input[type=search] { flex: none; box-sizing: border-box; width: 100%; height: 44px; margin: 0; padding: 8px 12px; border: 1px solid #808080; border-radius: 3px; background: none; color: inherit; font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; } /* Under 16 px an iPhone makes the whole page bigger. */
+.fv-phone-pop input[type=search]::placeholder { color: inherit; opacity: .7; }
+.fv-phone-pop input[type=search]:focus { outline: 2px solid currentColor; outline-offset: -1px; }
+.fv-phone-pop ul { position: relative; flex: 0 1 auto; min-height: 0; margin: 8px 0 0; padding: 0; overflow: auto; overscroll-behavior: contain; list-style: none; }
+.fv-phone-pop li { display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: 40px; margin: 0; padding: 6px 10px; border-radius: 3px; cursor: pointer; }
+.fv-phone-pop li:hover { background: rgba(128, 128, 128, .1); }
+.fv-phone-pop li.fv-on { background: rgba(128, 128, 128, .2); }
+.fv-phone-pop li b { margin-left: auto; padding-left: 8px; font-weight: 400; }
+.fv-phone-pop [role=status]:not(:empty) { padding: 10px; }
+@media (pointer: coarse) { .fv-phone .input, .fv-phone-pop li { min-height: 44px; } }
